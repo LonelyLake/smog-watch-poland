@@ -12,7 +12,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 
-def load_to_postgres(parquet_path: str) -> None:
+def load_to_postgres(parquet_path: str):
     """
     Load measurements from Parquet file into PostgreSQL database.
 
@@ -63,6 +63,7 @@ def load_to_postgres(parquet_path: str) -> None:
                 ON CONFLICT DO NOTHING
                 """,
                 rows,
+                page_size=len(rows),
             )
 
             inserted = cursor.rowcount
