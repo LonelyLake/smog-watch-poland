@@ -1,5 +1,5 @@
 # --- Global Settings ---
-set shell := ["zsh", "-c"]
+set shell := ["bash", "-c"]
 
 # Default station to Kossutha
 station := "kossutha"
@@ -26,7 +26,7 @@ test:
 # Full pipeline: Fetch -> Validate -> Load
 pipeline: fetch validate load
 
-# 1. Fetch data for a specific station from config/stations.yaml (Сохраняет в data/raw)
+# 1. Fetch data for a specific station from config/stations.yaml (saves to data/raw)
 fetch:
     uv run src/data/fetch_data.py --station {{station}}
 
