@@ -60,7 +60,7 @@ def load_to_postgres(parquet_path: str):
                 """
                 INSERT INTO measurements (timestamp, value, parameter, station)
                 VALUES %s
-                ON CONFLICT DO NOTHING
+                ON CONFLICT (timestamp, parameter, station) DO NOTHING
                 """,
                 rows,
                 page_size=len(rows),
